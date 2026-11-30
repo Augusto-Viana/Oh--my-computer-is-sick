@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Collections;
+using TMPro;
 
 public class PauseManager : MonoBehaviour {
     public static PauseManager main;
@@ -16,6 +17,8 @@ public class PauseManager : MonoBehaviour {
     [SerializeField] private Animator AnimationFadeOut;
     [SerializeField] private float fadeDuration = 1.5f;
 
+    public TMP_Text speedText;
+
     public bool IsPaused { get; private set; } = false;
 
     private bool isTransitioning = false;
@@ -26,6 +29,7 @@ public class PauseManager : MonoBehaviour {
 
     private void Start() {
         pausePanel.SetActive(false);
+        UpdateSpeedText();
     }
 
     private void Update() {
@@ -152,7 +156,11 @@ public class PauseManager : MonoBehaviour {
         yield return new WaitForSecondsRealtime(fadeDuration);
     }
 
-    private void ChangeGameSpeed() {
+    public void ChangeGameSpeed() {
+        if (IsPaused || isTransitioning) {
+            return;
+        }
+
         speedIndex++;
 
         if (speedIndex >= speedStates.Length) {
@@ -162,6 +170,12 @@ public class PauseManager : MonoBehaviour {
         gameSpeed = speedStates[speedIndex];
         Time.timeScale = gameSpeed;
 
+        UpdateSpeedText();
+
         Debug.Log("Velocidade do jogo: " + gameSpeed + "x");
+    }
+
+    private void UpdateSpeedText() {
+        speedText.text = gameSpeed.ToString("0") + "x";
     }
 }

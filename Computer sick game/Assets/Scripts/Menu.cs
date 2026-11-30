@@ -19,7 +19,7 @@ public class Menu : MonoBehaviour {
     private void OnGUI() {
         moneyUI.text = LevelManager.main.money.ToString();
         lifeUI.text = LevelManager.main.life.ToString();
-        WaveUI.text = ($"{LevelManager.main.wave.ToString()}/50");
+        WaveUI.text = ($"{LevelManager.main.wave.ToString()}/30");
     }
 
 
